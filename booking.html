@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Slot - ParkSys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>🅿️ ParkSys</h2>
+        <ul>
+            <li><a href="DashboardServlet">Dashboard</a></li>
+            <li><a href="park.html">Park</a></li>
+            <li><a href="exit.html">Exit</a></li>
+            <li><a href="ViewSlotsServlet">Slots</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="booking.html">Book</a></li>
+            <li><a href="LogoutServlet" class="logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="max-width:500px;">
+        <h1>📅 Reserve a Slot</h1>
+        <p style="margin-bottom:20px; color:#64748b;">
+            Reserve an available slot in advance. It will be marked as "Reserved".
+        </p>
+
+        <form action="BookingServlet" method="post" onsubmit="return validate()">
+            <div class="form-group">
+                <label>Slot Number</label>
+                <input type="text" name="slotNumber" id="snum"
+                       placeholder="S01" required>
+                <small style="color:#64748b;">Available slots: S01–S10</small>
+            </div>
+            <button type="submit" class="btn-primary">Reserve Slot</button>
+        </form>
+
+        <a href="DashboardServlet" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        function validate() {
+            const s = document.getElementById('snum').value.trim();
+            if (s.length < 2) { alert('Enter a valid slot number'); return false; }
+            return true;
+        }
+    </script>
+</body>
+</html>

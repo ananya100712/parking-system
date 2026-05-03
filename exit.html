@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exit Vehicle - ParkSys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>🅿️ ParkSys</h2>
+        <ul>
+            <li><a href="DashboardServlet">Dashboard</a></li>
+            <li><a href="park.html">Park</a></li>
+            <li><a href="exit.html">Exit</a></li>
+            <li><a href="ViewSlotsServlet">Slots</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="booking.html">Book</a></li>
+            <li><a href="LogoutServlet" class="logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="max-width:500px;">
+        <h1>🚙 Exit Vehicle</h1>
+        <p style="margin-bottom:20px; color:#64748b;">
+            Fee is calculated at ₹30 per hour (minimum 1 hour).
+        </p>
+
+        <form action="ExitVehicleServlet" method="post" onsubmit="return validate()">
+            <div class="form-group">
+                <label>Vehicle Number</label>
+                <input type="text" name="vehicleNumber" id="vnum"
+                       placeholder="KA01AB1234" required>
+            </div>
+            <button type="submit" class="btn-primary">Process Exit</button>
+        </form>
+
+        <a href="DashboardServlet" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        function validate() {
+            const v = document.getElementById('vnum').value.trim();
+            if (v.length < 4) { alert('Enter a valid vehicle number'); return false; }
+            return true;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - ParkSys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h2>🅿️ Welcome to ParkSys</h2>
+
+            <!-- Toggle tabs -->
+            <div class="tab-buttons">
+                <button id="loginTab" class="active" onclick="showForm('login')">Login</button>
+                <button id="registerTab" onclick="showForm('register')">Register</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="form-section active"
+                  action="AuthServlet" method="post" onsubmit="return validateLogin()">
+                <input type="hidden" name="action" value="login">
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="form-section"
+                  action="AuthServlet" method="post" onsubmit="return validateRegister()">
+                <input type="hidden" name="action" value="register">
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" id="regUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select name="role" required>
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+
+            <p style="text-align:center; margin-top:20px;">
+                <a href="index.html" class="back-link">← Back to Home</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle between Login and Register forms
+        function showForm(form) {
+            const loginForm   = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginTab    = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+
+            if (form === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+            } else {
+                registerForm.classList.add('active');
+                loginForm.classList.remove('active');
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+            }
+        }
+
+        // Client-side form validation
+        function validateLogin() {
+            const u = document.getElementById('loginUsername').value.trim();
+            const p = document.getElementById('loginPassword').value.trim();
+            if (u.length < 3) { alert('Username must be at least 3 characters'); return false; }
+            if (p.length < 4) { alert('Password must be at least 4 characters'); return false; }
+            return true;
+        }
+
+        function validateRegister() {
+            const u = document.getElementById('regUsername').value.trim();
+            const p = document.getElementById('regPassword').value.trim();
+            if (u.length < 3) { alert('Username must be at least 3 characters'); return false; }
+            if (p.length < 4) { alert('Password must be at least 4 characters'); return false; }
+            return true;
+        }
+    </script>
+</body>
+</html>

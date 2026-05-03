@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Vehicle - ParkSys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>🅿️ ParkSys</h2>
+        <ul>
+            <li><a href="DashboardServlet">Dashboard</a></li>
+            <li><a href="park.html">Park</a></li>
+            <li><a href="exit.html">Exit</a></li>
+            <li><a href="ViewSlotsServlet">Slots</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="booking.html">Book</a></li>
+            <li><a href="LogoutServlet" class="logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="max-width:500px;">
+        <h1>🔍 Search Vehicle</h1>
+        <p style="margin-bottom:20px; color:#64748b;">
+            View the full parking history of a vehicle.
+        </p>
+
+        <form action="SearchServlet" method="get">
+            <div class="form-group">
+                <label>Vehicle Number</label>
+                <input type="text" name="vehicleNumber" placeholder="KA01AB1234" required>
+            </div>
+            <button type="submit" class="btn-primary">Search</button>
+        </form>
+
+        <a href="DashboardServlet" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

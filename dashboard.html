@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - ParkSys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>🅿️ ParkSys</h2>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="park.html">Park Vehicle</a></li>
+            <li><a href="exit.html">Exit Vehicle</a></li>
+            <li><a href="ViewSlotsServlet">View Slots</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="booking.html">Book Slot</a></li>
+            <li><a href="LogoutServlet" class="logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- NOTE: Real-time stats are rendered by the servlet when you visit
+         /ParkingSystem/DashboardServlet. This static page is the layout reference. -->
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Total Vehicles</h3>
+                <div class="value">—</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Revenue (₹)</h3>
+                <div class="value">—</div>
+            </div>
+            <div class="stat-card">
+                <h3>Available Slots</h3>
+                <div class="value">—</div>
+            </div>
+            <div class="stat-card">
+                <h3>Occupied Slots</h3>
+                <div class="value">—</div>
+            </div>
+        </div>
+
+        <h2>Quick Actions</h2>
+        <div class="action-grid">
+            <a href="park.html" class="action-card">🚗 Park Vehicle</a>
+            <a href="exit.html" class="action-card">🚙 Exit Vehicle</a>
+            <a href="ViewSlotsServlet" class="action-card">🅿️ View Slots</a>
+            <a href="search.html" class="action-card">🔍 Search Vehicle</a>
+            <a href="booking.html" class="action-card">📅 Reserve Slot</a>
+        </div>
+    </div>
+</body>
+</html>

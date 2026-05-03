@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Slots - ParkSys</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>🅿️ ParkSys</h2>
+        <ul>
+            <li><a href="DashboardServlet">Dashboard</a></li>
+            <li><a href="ViewSlotsServlet">Slots</a></li>
+            <li><a href="LogoutServlet" class="logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Parking Slots</h1>
+        <p>
+            For live slot status, open
+            <a href="ViewSlotsServlet"><strong>ViewSlotsServlet</strong></a>.
+        </p>
+
+        <div class="legend">
+            <div class="legend-item"><div class="legend-box" style="background:#22c55e;"></div>Available</div>
+            <div class="legend-item"><div class="legend-box" style="background:#ef4444;"></div>Occupied</div>
+            <div class="legend-item"><div class="legend-box" style="background:#eab308;"></div>Reserved</div>
+        </div>
+
+        <!-- Sample static layout; real data comes from ViewSlotsServlet -->
+        <div class="slots-grid">
+            <div class="slot available"><div class="num">S01</div><div class="status">Available</div></div>
+            <div class="slot occupied"><div class="num">S02</div><div class="status">Occupied</div></div>
+            <div class="slot reserved"><div class="num">S03</div><div class="status">Reserved</div></div>
+        </div>
+    </div>
+</body>
+</html>
